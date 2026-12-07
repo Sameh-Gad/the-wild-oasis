@@ -137,16 +137,17 @@ export async function getBookingsAfterDate(date) {
     return data;
 }
 
-export async function getStaysAfterDate(date) {
+export async function getStaysInPeriod(periodStart, periodEnd) {
     const { data, error } = await supabase
         .from("bookings")
-        .select("* , guests(fullName)")
-        .gte("startDate", date)
-        .lte("startDate", new Date().toISOString());
+        .select("*, guests(fullName)")
+        .gte("endDate", periodStart)
+        .lte("startDate", periodEnd)
+        .order("startDate", { ascending: false });
 
     if (error) {
         console.error(error);
-        throw new Error("Could not get stays after date");
+        throw new Error("Could not get stays for the selected period");
     }
     return data;
 }
