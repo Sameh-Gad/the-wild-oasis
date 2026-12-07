@@ -14,6 +14,17 @@ The course project provided the foundation, while this version includes addition
 
 Demo credentials are pre-filled on the login page.
 
+## Demo Data
+
+The public demo runs on sample data that is regenerated with relative dates, so
+the dashboard, the charts and Today's Activity stay meaningful months later.
+
+`supabase/seed.sql` adds eight cabins, sixteen fictional guests on `@example.com`
+addresses and twenty-four bookings (fifteen checked out, three checked in, six
+unconfirmed). Every seeded booking is marked as sample data in its observations
+field, and the script never deletes existing rows or disables Row Level Security.
+Run it from the Supabase SQL Editor: SQL Editor -> New query -> paste -> Run.
+
 ## Features
 
 - **Dashboard:** View booking and sales metrics, recent stays, stay-duration analytics, and today's arrivals and departures.
