@@ -19,6 +19,8 @@ export default function DashboardLayout() {
         confirmedStays,
         isPending: isLoadingStays,
         error: staysError,
+        periodStart,
+        periodEnd,
     } = useRecentStays();
     const {
         cabins,
@@ -47,6 +49,8 @@ export default function DashboardLayout() {
                 confirmedStays={confirmedStays}
                 numDays={numDays}
                 cabinCount={cabins.length}
+                periodStart={periodStart}
+                periodEnd={periodEnd}
             />
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 <DurationChart confirmedStays={confirmedStays} />
