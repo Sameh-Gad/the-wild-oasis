@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import EmptyState from "../../ui/EmptyState";
 import Table from "../../ui/Table";
 import QueryState from "../../ui/QueryState";
 import CabinRow from "./CabinRow";
@@ -37,9 +38,10 @@ function CabinTable() {
 
     if (!cabins?.length) {
         return (
-            <div className="rounded-xl border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
-                No cabins found
-            </div>
+            <EmptyState
+                title="No cabins yet"
+                message="Add a cabin to start taking reservations."
+            />
         );
     }
 
@@ -71,6 +73,15 @@ function CabinTable() {
 
         return (firstValue - secondValue) * modifier;
     });
+
+    if (!sortedCabins.length) {
+        return (
+            <EmptyState
+                title="No cabins match these filters"
+                message="Try another filter, or reset the filters to see every cabin."
+            />
+        );
+    }
 
     return (
         <Table columns="minmax(8rem, 1.2fr) minmax(6.5rem, 1fr) minmax(5rem, 0.8fr) minmax(5rem, 0.8fr) minmax(4.5rem, 0.65fr) minmax(20rem, 2.7fr)">
