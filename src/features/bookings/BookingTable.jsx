@@ -1,3 +1,4 @@
+import EmptyState from "../../ui/EmptyState";
 import Pagination from "../../ui/Pagination";
 import QueryState from "../../ui/QueryState";
 import Table from "../../ui/Table";
@@ -21,9 +22,10 @@ function BookingTable() {
 
     if (!bookings.length) {
         return (
-            <div className="rounded-xl border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
-                No bookings found
-            </div>
+            <EmptyState
+                title="No bookings match these filters"
+                message="Try another status, or reset the filters to see every reservation."
+            />
         );
     }
 
