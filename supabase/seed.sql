@@ -198,11 +198,16 @@ commit;
 --
 --   delete from public.bookings where observations like 'Demo seed data%';
 --
--- Optional cleanup, only if you want the demo to show nothing but this data
--- (it removes the older course sample rows; run the two statements in this
--- order, and remember that bookings reference guests):
+-- ---------------------------------------------------------------------------
+-- Cleaning up the original course sample rows
+-- ---------------------------------------------------------------------------
+-- Those rows (35 bookings and 16 guests from the course project) were removed
+-- once, by explicit ID, on 2026-12-07. Do not put a pattern-based cleanup back
+-- in this file: the same tables hold data that is not ours to delete.
 --
---   delete from public.bookings
---    where observations is null or observations not like 'Demo seed data%';
---   delete from public.guests
---    where email not like '%@example.com';
+--   * a booking whose observations do not start with "Demo seed data" is not
+--     necessarily a sample. The guest site writes real bookings into these
+--     tables, and some of them have no observations at all.
+--   * a guest whose email is not @example.com is not necessarily a sample.
+--     Real guests sign up with their own addresses, Google accounts included.
+--   * never delete from the cabins table. Those rows are the live cabins.
