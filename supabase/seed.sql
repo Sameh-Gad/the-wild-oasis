@@ -192,6 +192,12 @@ commit;
 --   24 demo bookings: 15 checked-out, 3 checked-in, 6 unconfirmed
 --   Today's Activity: one arrival (demo booking #19) and one departure (#17)
 --
+-- Keeping the demo current: these bookings keep the dates they were given. To
+-- move the demo forward in time, remove the demo bookings and run this file
+-- again, and the whole set is rebuilt around the new "today":
+--
+--   delete from public.bookings where observations like 'Demo seed data%';
+--
 -- Optional cleanup, only if you want the demo to show nothing but this data
 -- (it removes the older course sample rows; run the two statements in this
 -- order, and remember that bookings reference guests):
