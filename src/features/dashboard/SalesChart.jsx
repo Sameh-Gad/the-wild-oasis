@@ -54,7 +54,7 @@ export function SalesChart({ bookings = [], numDays, referenceTime }) {
     return (
         <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
             <h2 className="mb-6 text-lg font-semibold text-stone-800">
-                Sales from the last {numDays} days
+                Booking value from the last {numDays} days
             </h2>
             <div className="h-80 w-full">
                 <ResponsiveContainer width="100%" height="100%">
@@ -84,8 +84,8 @@ export function SalesChart({ bookings = [], numDays, referenceTime }) {
                             formatter={(value, name) => [
                                 formatCurrency(value),
                                 name === "totalSales"
-                                    ? "Total sales"
-                                    : "Extras sales",
+                                    ? "Booking value"
+                                    : "Extras",
                             ]}
                         />
                         <Area
@@ -110,11 +110,11 @@ export function SalesChart({ bookings = [], numDays, referenceTime }) {
             <div className="mt-4 flex flex-wrap gap-5 text-sm text-stone-600">
                 <span className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
-                    Total sales
+                    Booking value
                 </span>
                 <span className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-sky-500" />
-                    Extras sales
+                    Extras
                 </span>
             </div>
         </section>
