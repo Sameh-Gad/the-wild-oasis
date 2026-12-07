@@ -1,3 +1,6 @@
+**Live demo:** https://the-wild-oasis-seven-taupe.vercel.app
+**Demo login:** click "Login as Demo Manager" - the demo account (sameh@oasis.com) is pre-filled, one click and you are in, on sample data.
+
 # The Wild Oasis
 
 A hotel management dashboard that helps staff manage daily hotel operations in one place. It provides tools for managing cabins and bookings, handling guest check-ins and check-outs, and monitoring hotel activity through a central dashboard.
