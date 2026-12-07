@@ -4,15 +4,27 @@ import FormRow from "../../ui/FormRow";
 import Input from "../../ui/Input";
 import { useLogin } from "./useLogin";
 
+export const DEMO_EMAIL = "sameh@oasis.com";
+export const DEMO_PASSWORD = "12345678";
+
 export function LoginForm() {
-    const [email, setEmail] = useState("sameh@oasis.com");
-    const [password, setPassword] = useState("12345678");
+    const [email, setEmail] = useState(DEMO_EMAIL);
+    const [password, setPassword] = useState(DEMO_PASSWORD);
     const { loginUser, isLoggingIn } = useLogin();
 
-    const handleSubmit = (e) => {
+    function handleSubmit(e) {
         e.preventDefault();
         loginUser({ email, password }, { onSettled: () => setPassword("") });
-    };
+    }
+
+    function handleDemoLogin() {
+        setEmail(DEMO_EMAIL);
+        setPassword(DEMO_PASSWORD);
+        loginUser(
+            { email: DEMO_EMAIL, password: DEMO_PASSWORD },
+            { onSettled: () => setPassword("") },
+        );
+    }
 
     return (
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -49,6 +61,32 @@ export function LoginForm() {
             >
                 {isLoggingIn ? "Logging in..." : "Login"}
             </Button>
+
+            <div className="relative py-1">
+                <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t border-stone-200" />
+                </div>
+                <div className="relative flex justify-center">
+                    <span className="bg-white px-3 text-xs font-medium tracking-wide text-stone-400 uppercase">
+                        or
+                    </span>
+                </div>
+            </div>
+
+            <Button
+                type="button"
+                variation="secondary"
+                disabled={isLoggingIn}
+                onClick={handleDemoLogin}
+                className="w-full"
+            >
+                Login as Demo Manager
+            </Button>
+
+            <p className="text-center text-xs leading-5 text-stone-500">
+                The demo account opens the sample hotel with generated bookings.
+                Nothing you do here affects real guest data.
+            </p>
         </form>
     );
 }
