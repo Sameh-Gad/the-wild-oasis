@@ -55,7 +55,7 @@ This version builds upon the original course project with the following personal
 
 - **Modernized Styling and Dependencies:** Replaced the course's original styled-components-based styling with Tailwind CSS 4, and upgraded the application to React 19, React Router 7, and TanStack Query 5.
 - **More Resilient Pagination:** Added fallback handling for out-of-range booking pages, including retrieving the last available page when records change.
-- **Supabase Storage Cleanup:** Improved cabin image management by cleaning up newly uploaded images when operations fail and removing previous images when they are replaced.
+- **Supabase Storage Cleanup:** Improved cabin image management by cleaning up newly uploaded images when operations fail. Replaced images are kept because copied cabins can still use them.
 - **Modal Accessibility:** Added Escape-key dismissal, keyboard focus trapping, focus restoration, and accessible dialog labels.
 - **Reusable UI Components:** Added shared `Input` and `QueryState` components and organized booking details into smaller, focused components.
 - **URL Parameter Validation:** Added validation for dashboard date filters and booking filter and sorting parameters before using them in queries.
@@ -129,6 +129,7 @@ npm run dev
 | `npm run build` | Create a production build in `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run Oxlint |
+| `npm test` | Run the cabin image regression test (Node.js 22.15+; no Supabase credentials needed) |
 | `npm run format` | Format source and project configuration files |
 | `npm run format:check` | Check formatting |
 

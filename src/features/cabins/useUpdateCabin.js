@@ -8,17 +8,11 @@ export function useUpdateCabin() {
     const { mutate: updateCabin, isPending: isUpdating } = useMutation({
         mutationFn: updateCabinApi,
 
-        onSuccess: ({ oldImageCleanupError }) => {
+        onSuccess: () => {
             toast.success("Cabin successfully updated");
             queryClient.invalidateQueries({
                 queryKey: ["cabins"],
             });
-
-            if (oldImageCleanupError) {
-                toast.error(
-                    "Cabin was updated, but its previous image could not be removed",
-                );
-            }
         },
 
         onError: (error) => {
