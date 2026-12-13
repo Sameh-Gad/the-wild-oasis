@@ -78,7 +78,7 @@ export async function createCabin(newCabin) {
 export async function updateCabin({ id, image, ...updatedCabin }) {
     const { data: currentCabin, error: currentCabinError } = await supabase
         .from("cabins")
-        .select("image")
+        .select("id")
         .eq("id", id)
         .maybeSingle();
 
@@ -130,28 +130,7 @@ export async function updateCabin({ id, image, ...updatedCabin }) {
         );
     }
 
-    const oldImageMarker = "/storage/v1/object/public/cabin-images/";
-    const oldImageName = currentCabin.image?.includes(oldImageMarker)
-        ? decodeURIComponent(
-              currentCabin.image.split(oldImageMarker)[1].split("?")[0],
-          )
-        : null;
-
-    let oldImageCleanupError = null;
-
-    if (oldImageName && currentCabin.image !== imagePath) {
-        const { error: removalError } = await supabase.storage
-            .from("cabin-images")
-            .remove([oldImageName]);
-
-        if (removalError) {
-            console.error(
-                "Cabin was updated, but its old image could not be removed:",
-                removalError,
-            );
-            oldImageCleanupError = removalError;
-        }
-    }
-
-    return { data, oldImageCleanupError };
+    // Duplicates share image URLs. Keep the previous file: a reference check
+    // here could race with another client duplicating the cabin.
+    return data;
 }
