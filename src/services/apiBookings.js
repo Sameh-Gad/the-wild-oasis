@@ -1,6 +1,15 @@
 import { PAGE_SIZE } from "../utils/paginationUtils";
 import supabase from "./supabase";
 
+const ALLOWED_FILTER_FIELDS = new Set(["status"]);
+const ALLOWED_SORT_FIELDS = new Set(["startDate", "endDate", "totalPrice"]);
+
+function assertAllowed(field, allowed, kind) {
+    if (field && !allowed.has(field)) {
+        throw new Error(`Invalid booking ${kind} field: ${field}`);
+    }
+}
+
 // Fallback: used only when the requested range is invalid.
 async function getBookingsCount({ filter } = {}) {
     let query = supabase
@@ -8,6 +17,7 @@ async function getBookingsCount({ filter } = {}) {
         .select("*", { count: "exact", head: true });
 
     if (filter) {
+        assertAllowed(filter.field, ALLOWED_FILTER_FIELDS, "filter");
         query = query.eq(filter.field, filter.value);
     }
 
@@ -31,10 +41,12 @@ export async function getBookings({ filter, sortBy, page = 1 } = {}) {
             );
 
         if (filter) {
+            assertAllowed(filter.field, ALLOWED_FILTER_FIELDS, "filter");
             query = query.eq(filter.field, filter.value);
         }
 
         if (sortBy) {
+            assertAllowed(sortBy.field, ALLOWED_SORT_FIELDS, "sort");
             query = query.order(sortBy.field, {
                 ascending: sortBy.direction === "asc",
             });
@@ -140,7 +152,9 @@ export async function getBookingsAfterDate(date) {
 export async function getStaysInPeriod(periodStart, periodEnd) {
     const { data, error } = await supabase
         .from("bookings")
-        .select("*, guests(fullName)")
+        .select(
+            "id, startDate, endDate, numNights, status, totalPrice, guests(fullName)",
+        )
         .gte("endDate", periodStart)
         .lte("startDate", periodEnd)
         .order("startDate", { ascending: false });
@@ -160,7 +174,9 @@ export async function getStaysTodayActivity() {
 
     const { data, error } = await supabase
         .from("bookings")
-        .select("*, guests(fullName, nationality, countryFlag)")
+        .select(
+            "id, status, numNights, startDate, endDate, guests(fullName, nationality, countryFlag)",
+        )
         .or(
             `and(status.eq.unconfirmed,startDate.gte.${todayStart.toISOString()},startDate.lte.${todayEnd.toISOString()}),and(status.eq.checked-in,endDate.gte.${todayStart.toISOString()},endDate.lte.${todayEnd.toISOString()})`,
         )
