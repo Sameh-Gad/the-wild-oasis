@@ -25,7 +25,6 @@ export function BookingRow({ booking }) {
     } = booking;
 
     const guestName = guests?.fullName ?? "Unknown guest";
-    const email = guests?.email ?? "No email";
     const cabinName = cabins?.name ?? "Unknown cabin";
 
     return (
@@ -37,7 +36,7 @@ export function BookingRow({ booking }) {
                     <span className="font-medium text-stone-700">
                         {guestName}
                     </span>
-                    <span className="text-sm text-stone-500">{email}</span>
+                    <span className="text-sm text-stone-500">Hidden in demo</span>
                 </div>
 
                 <div className="flex flex-col gap-1">
