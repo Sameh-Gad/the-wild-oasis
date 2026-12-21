@@ -18,7 +18,7 @@ function GuestFlag({ countryFlag }) {
 }
 
 export default function GuestInfo({ guest, observations }) {
-    const { fullName, email, countryFlag, nationalID } = guest ?? {};
+    const { fullName, countryFlag } = guest ?? {};
 
     return (
         <>
@@ -49,7 +49,7 @@ export default function GuestInfo({ guest, observations }) {
                                 Email address
                             </p>
                             <p className="font-medium text-stone-800">
-                                {email ?? "No email available"}
+                                Hidden in demo
                             </p>
                         </div>
                         <div className="space-y-1">
@@ -57,7 +57,7 @@ export default function GuestInfo({ guest, observations }) {
                                 National ID
                             </p>
                             <p className="font-medium text-stone-800">
-                                {nationalID ?? "Not provided"}
+                                Hidden in demo
                             </p>
                         </div>
                     </div>

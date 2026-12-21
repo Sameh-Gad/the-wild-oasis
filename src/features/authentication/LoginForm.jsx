@@ -84,8 +84,9 @@ export function LoginForm() {
             </Button>
 
             <p className="text-center text-xs leading-5 text-stone-500">
-                The demo account opens the sample hotel with generated bookings.
-                Nothing you do here affects real guest data.
+                Demo only: this dashboard shares its database with the guest
+                demo. Do not enter real personal data, and treat anything you
+                see here as sample data.
             </p>
         </form>
     );
