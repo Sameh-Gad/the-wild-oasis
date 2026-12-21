@@ -1,5 +1,5 @@
 **Live demo:** https://the-wild-oasis-seven-taupe.vercel.app
-**Demo login:** click "Login as Demo Manager" - the demo account (sameh@oasis.com) is pre-filled, one click and you are in, on sample data.
+**Demo login:** click "Login as Demo Manager" - the demo account (sameh@oasis.com) is pre-filled, one click and you are in. Demo only: it shares its database with the guest demo, so never enter real personal data.
 
 # The Wild Oasis
 
