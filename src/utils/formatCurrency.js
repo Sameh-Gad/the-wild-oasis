@@ -1,10 +1,10 @@
-const euroFormatter = new Intl.NumberFormat("en-US", {
+const dollarFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "EUR",
+    currency: "USD",
 });
-const wholeEuroFormatter = new Intl.NumberFormat("en-US", {
+const wholeDollarFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "EUR",
+    currency: "USD",
     maximumFractionDigits: 0,
 });
 
@@ -12,12 +12,12 @@ export function formatCurrency(amount, options = {}) {
     const numericAmount = Number(amount);
     const formatter =
         options.maximumFractionDigits === undefined
-            ? euroFormatter
+            ? dollarFormatter
             : options.maximumFractionDigits === 0
-              ? wholeEuroFormatter
+              ? wholeDollarFormatter
               : new Intl.NumberFormat("en-US", {
                     style: "currency",
-                    currency: "EUR",
+                    currency: "USD",
                     ...options,
                 });
 
