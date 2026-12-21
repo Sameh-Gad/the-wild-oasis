@@ -17,7 +17,7 @@ export function useRecentBookings() {
             const referenceTime = new Date();
             const queryDate = new Date(referenceTime);
             queryDate.setHours(0, 0, 0, 0);
-            queryDate.setDate(queryDate.getDate() - numDays);
+            queryDate.setDate(queryDate.getDate() - (numDays - 1));
 
             const bookings = await getBookingsAfterDate(
                 queryDate.toISOString(),
