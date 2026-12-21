@@ -26,7 +26,7 @@ export async function getBookings({ filter, sortBy, page = 1 } = {}) {
         let query = supabase
             .from("bookings")
             .select(
-                "id, created_at, startDate, endDate, numNights, numGuests, status, totalPrice, cabins(name), guests(fullName, email)",
+                "id, created_at, startDate, endDate, numNights, numGuests, status, totalPrice, cabins(name), guests(fullName)",
                 { count: "exact" },
             );
 
@@ -81,7 +81,7 @@ export async function getBookings({ filter, sortBy, page = 1 } = {}) {
 export async function getBooking(id) {
     const { data, error } = await supabase
         .from("bookings")
-        .select("*, cabins(*), guests(*)")
+        .select("*, cabins(*), guests(fullName, countryFlag)")
         .eq("id", id)
         .single();
 
